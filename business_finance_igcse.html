@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Finance — IGCSE Grade 11 Study Tool</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f4ef;
+  --bg2: #efecea;
+  --bg3: #e8e4de;
+  --card: #ffffff;
+  --text: #1a1917;
+  --text2: #6b6760;
+  --text3: #a8a49f;
+  --border: rgba(0,0,0,0.10);
+  --border2: rgba(0,0,0,0.18);
+  --teal: #1D9E75; --teal-l: #E1F5EE; --teal-d: #085041;
+  --blue: #378ADD; --blue-l: #E6F1FB; --blue-d: #0C447C;
+  --amber: #BA7517; --amber-l: #FAEEDA; --amber-d: #633806;
+  --purple: #7F77DD; --purple-l: #EEEDFE; --purple-d: #3C3489;
+  --red: #E24B4A; --red-l: #FCEBEB; --red-d: #791F1F;
+  --green: #3B6D11; --green-l: #EAF3DE;
+  --r-md: 8px; --r-lg: 12px; --r-xl: 18px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#1a1917;--bg2:#222120;--bg3:#2a2927;--card:#252422;
+    --text:#f0ede8;--text2:#a8a49f;--text3:#6b6760;
+    --border:rgba(255,255,255,0.09);--border2:rgba(255,255,255,0.16);
+    --teal-l:#0a3d2e;--blue-l:#0d2540;--amber-l:#3d2800;--purple-l:#1e1b42;--red-l:#3b1515;--green-l:#1a2e0a;
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:15px;line-height:1.6}
+a{color:var(--teal);text-decoration:none}
+
+/* ── Layout ── */
+.page{max-width:820px;margin:0 auto;padding:2rem 1.25rem 4rem}
+header{margin-bottom:2.5rem;padding-bottom:1.5rem;border-bottom:0.5px solid var(--border2)}
+.header-eyebrow{font-size:11px;font-weight:500;letter-spacing:.12em;color:var(--text3);text-transform:uppercase;margin-bottom:6px}
+h1{font-family:'DM Serif Display',serif;font-size:2rem;font-weight:400;color:var(--text);line-height:1.2;margin-bottom:.4rem}
+.header-sub{font-size:14px;color:var(--text2)}
+.dot-row{display:flex;gap:6px;margin-top:10px}
+.dot{width:8px;height:8px;border-radius:50%}
+
+/* ── Nav tabs ── */
+.nav-tabs{display:flex;gap:6px;margin-bottom:1.75rem;flex-wrap:wrap}
+.ntab{font-size:12px;font-weight:500;padding:7px 16px;border-radius:99px;border:0.5px solid var(--border2);background:transparent;color:var(--text2);cursor:pointer;transition:all .18s;font-family:'DM Sans',sans-serif}
+.ntab:hover{color:var(--text);border-color:var(--border2)}
+.ntab.active{color:#fff;border-color:transparent}
+.ntab.t0.active{background:var(--teal)}
+.ntab.t1.active{background:var(--blue)}
+.ntab.t2.active{background:var(--amber)}
+.ntab.t3.active{background:var(--purple)}
+.ntab.t4.active{background:#c0392b}
+
+/* ── Section ── */
+.section{display:none}.section.active{display:block}
+
+/* ── Animated card ── */
+.anim-card{background:var(--card);border:0.5px solid var(--border);border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--shadow);margin-bottom:1.25rem}
+.anim-stage{width:100%;height:230px;display:block;background:var(--bg2)}
+.anim-ctrls{padding:1.1rem 1.4rem}
+.ctrl-row{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.ctrl-label{font-size:13px;color:var(--text2);min-width:100px;flex-shrink:0}
+.ctrl-val{font-size:13px;font-weight:500;color:var(--text);min-width:58px;font-family:'DM Mono',monospace}
+input[type=range]{flex:1;min-width:100px;height:4px;border-radius:2px;-webkit-appearance:none;background:var(--border2);cursor:pointer;accent-color:var(--teal)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--teal);border:2px solid #fff;box-shadow:0 0 0 1px var(--teal);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--teal);border:2px solid #fff;cursor:pointer}
+.formula-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.fml{background:var(--bg2);border-radius:var(--r-md);padding:5px 11px;font-size:12px;font-family:'DM Mono',monospace;color:var(--text);border:0.5px solid var(--border)}
+.insight{font-size:13px;color:var(--text2);line-height:1.65;margin-top:10px;padding:10px 14px;background:var(--bg2);border-radius:var(--r-md);border-left:3px solid var(--teal);border-radius:0 var(--r-md) var(--r-md) 0}
+
+/* ── Exam section ── */
+.exam-intro{background:var(--card);border:0.5px solid var(--border);border-radius:var(--r-xl);padding:1.25rem 1.5rem;margin-bottom:1.5rem;box-shadow:var(--shadow)}
+.exam-intro h3{font-family:'DM Serif Display',serif;font-size:1.15rem;font-weight:400;margin-bottom:.4rem}
+.exam-intro p{font-size:13px;color:var(--text2);line-height:1.65}
+.q-card{background:var(--card);border:0.5px solid var(--border);border-radius:var(--r-xl);margin-bottom:1.25rem;overflow:hidden;box-shadow:var(--shadow)}
+.q-header{padding:1rem 1.4rem;display:flex;justify-content:space-between;align-items:center;border-bottom:0.5px solid var(--border);cursor:pointer;user-select:none}
+.q-header:hover{background:var(--bg2)}
+.q-title{font-weight:500;font-size:14px;color:var(--text)}
+.q-meta{display:flex;gap:8px;align-items:center}
+.q-marks{font-size:11px;font-weight:500;padding:3px 9px;border-radius:99px;background:var(--teal-l);color:var(--teal-d)}
+.q-topic{font-size:11px;color:var(--text3)}
+.q-chevron{font-size:14px;color:var(--text3);transition:transform .2s}
+.q-chevron.open{transform:rotate(180deg)}
+.q-body{padding:1.4rem;display:none}
+.q-body.open{display:block}
+.q-text{font-size:14px;line-height:1.75;color:var(--text);margin-bottom:1.1rem}
+.data-table{width:100%;border-collapse:collapse;font-size:13px;margin:1rem 0}
+.data-table th{background:var(--bg2);padding:8px 12px;text-align:left;font-weight:500;border:0.5px solid var(--border);color:var(--text2);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.data-table td{padding:8px 12px;border:0.5px solid var(--border);color:var(--text)}
+.data-table td:not(:first-child){text-align:right;font-family:'DM Mono',monospace;font-size:13px}
+.data-table tr:nth-child(even) td{background:var(--bg2)}
+.sub-q{margin-bottom:1rem;padding:12px 14px;border-radius:var(--r-md);background:var(--bg2);border-left:3px solid var(--border2);border-radius:0 var(--r-md) var(--r-md) 0}
+.sub-q-label{font-size:12px;font-weight:500;color:var(--text2);margin-bottom:5px;font-family:'DM Mono',monospace}
+.sub-q p{font-size:14px;color:var(--text);line-height:1.65}
+.mark-btn{margin-top:1.1rem;padding:8px 18px;border-radius:var(--r-md);border:0.5px solid var(--border2);background:transparent;color:var(--text);cursor:pointer;font-size:13px;font-family:'DM Sans',sans-serif;transition:all .15s}
+.mark-btn:hover{background:var(--bg2)}
+.mark-scheme{margin-top:1rem;display:none;border:0.5px solid var(--border);border-radius:var(--r-lg);overflow:hidden}
+.mark-scheme.open{display:block}
+.ms-header{background:var(--teal-l);padding:8px 14px;font-size:12px;font-weight:500;color:var(--teal-d);border-bottom:0.5px solid var(--border);letter-spacing:.04em;text-transform:uppercase}
+.ms-body{padding:1.1rem 1.4rem}
+.ms-part{margin-bottom:1rem;padding-bottom:1rem;border-bottom:0.5px solid var(--border)}
+.ms-part:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+.ms-part-label{font-size:11px;font-weight:500;color:var(--text3);margin-bottom:6px;font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.06em}
+.ms-line{font-size:13px;color:var(--text);line-height:1.7;padding:2px 0}
+.ms-line.calc{font-family:'DM Mono',monospace;font-size:12px;background:var(--bg2);padding:4px 8px;border-radius:4px;margin:3px 0;display:inline-block}
+.ms-ans{font-weight:500;color:var(--teal-d)}
+.tip-box{background:var(--amber-l);border-radius:var(--r-md);padding:10px 14px;font-size:13px;color:var(--amber-d);margin-top:.75rem;line-height:1.6}
+.tip-box strong{font-weight:500}
+.marks-badge{float:right;font-size:11px;font-weight:500;padding:2px 8px;border-radius:99px;background:var(--teal-l);color:var(--teal-d)}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="header-eyebrow">IGCSE Grade 11 · Business Studies</div>
+    <h1>Business Finance &amp; Accounting</h1>
+    <p class="header-sub">Animated explainer + exam practice with full mark schemes</p>
+    <div class="dot-row">
+      <div class="dot" style="background:var(--teal)"></div>
+      <div class="dot" style="background:var(--blue)"></div>
+      <div class="dot" style="background:var(--amber)"></div>
+      <div class="dot" style="background:var(--purple)"></div>
+    </div>
+  </header>
+
+  <div class="nav-tabs">
+    <button class="ntab t0 active" onclick="showSection(0,this)">Business Finance</button>
+    <button class="ntab t1" onclick="showSection(1,this)">Accounting</button>
+    <button class="ntab t2" onclick="showSection(2,this)">Cash Flow</button>
+    <button class="ntab t3" onclick="showSection(3,this)">Working Capital</button>
+    <button class="ntab t4" onclick="showSection(4,this)">Exam Practice</button>
+  </div>
+
+  <!-- ═══ SECTION 0: Business Finance ═══ -->
+  <div id="s0" class="section active">
+    <div class="anim-card">
+      <canvas id="c0" class="anim-stage"></canvas>
+      <div class="anim-ctrls">
+        <div class="ctrl-row">
+          <span class="ctrl-label">Internal %</span>
+          <input type="range" id="fin-slider" min="10" max="90" value="40" step="1">
+          <span class="ctrl-val" id="fin-val">40%</span>
+        </div>
+        <div class="insight">Internal sources (retained profits, owner savings) cost nothing but are limited in size. External sources unlock larger amounts — but loans carry interest and shares dilute ownership.</div>
+        <div class="formula-strip">
+          <span class="fml">Working capital = Current assets − Current liabilities</span>
+          <span class="fml">Internal: owner savings, retained profit, asset sales</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SECTION 1: Accounting ═══ -->
+  <div id="s1" class="section">
+    <div class="anim-card">
+      <canvas id="c1" class="anim-stage"></canvas>
+      <div class="anim-ctrls">
+        <div class="ctrl-row">
+          <span class="ctrl-label">Revenue ($k)</span>
+          <input type="range" id="rev-slider" min="50" max="300" value="100" step="1">
+          <span class="ctrl-val" id="rev-val">$100k</span>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Cost of sales ($k)</span>
+          <input type="range" id="cos-slider" min="10" max="200" value="40" step="1">
+          <span class="ctrl-val" id="cos-val">$40k</span>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Expenses ($k)</span>
+          <input type="range" id="exp-slider" min="5" max="150" value="25" step="1">
+          <span class="ctrl-val" id="exp-val">$25k</span>
+        </div>
+        <div class="formula-strip">
+          <span class="fml">Gross profit = Revenue − Cost of sales</span>
+          <span class="fml">Net profit = Gross profit − Expenses</span>
+          <span class="fml">GPM = (Gross profit ÷ Revenue) × 100</span>
+          <span class="fml">NPM = (Net profit ÷ Revenue) × 100</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SECTION 2: Cash Flow ═══ -->
+  <div id="s2" class="section">
+    <div class="anim-card">
+      <canvas id="c2" class="anim-stage"></canvas>
+      <div class="anim-ctrls">
+        <div class="ctrl-row">
+          <span class="ctrl-label">Monthly inflows ($k)</span>
+          <input type="range" id="inc-slider" min="10" max="120" value="50" step="1">
+          <span class="ctrl-val" id="inc-val">$50k</span>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Monthly outflows ($k)</span>
+          <input type="range" id="out-slider" min="10" max="120" value="45" step="1">
+          <span class="ctrl-val" id="out-val">$45k</span>
+        </div>
+        <div class="insight">When outflows exceed inflows the balance turns negative — a cash crisis — even if the business is profitable on paper. Cash flow ≠ Profit.</div>
+        <div class="formula-strip">
+          <span class="fml">Net cash flow = Inflows − Outflows</span>
+          <span class="fml">Closing balance = Opening balance + Net cash flow</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SECTION 3: Working Capital ═══ -->
+  <div id="s3" class="section">
+    <div class="anim-card">
+      <canvas id="c3" class="anim-stage"></canvas>
+      <div class="anim-ctrls">
+        <div class="ctrl-row">
+          <span class="ctrl-label">Current assets ($k)</span>
+          <input type="range" id="ass-slider" min="20" max="400" value="175" step="1">
+          <span class="ctrl-val" id="ass-val">$175k</span>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Inventory ($k)</span>
+          <input type="range" id="inv-slider" min="0" max="300" value="60" step="1">
+          <span class="ctrl-val" id="inv-val">$60k</span>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Current liabilities ($k)</span>
+          <input type="range" id="liab-slider" min="10" max="350" value="80" step="1">
+          <span class="ctrl-val" id="liab-val">$80k</span>
+        </div>
+        <div class="formula-strip">
+          <span class="fml">Current ratio = Current assets ÷ Current liabilities</span>
+          <span class="fml">Acid test = (Current assets − Inventory) ÷ Current liabilities</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SECTION 4: Exam Practice ═══ -->
+  <div id="s4" class="section">
+    <div class="exam-intro">
+      <h3>Exam Practice — Liquidity &amp; Finance</h3>
+      <p>Five exam-style questions at IGCSE Grade 11 level. Each question mirrors the style of Cambridge Business Studies papers. Click <strong>Show mark scheme</strong> after attempting each part.</p>
+    </div>
+
+    <!-- Q1 -->
+    <div class="q-card">
+      <div class="q-header" onclick="toggleQ(1)">
+        <span class="q-title">Q1 — Liquidity ratios: two-company comparison</span>
+        <div class="q-meta">
+          <span class="q-marks">8 marks</span>
+          <span class="q-topic">Liquidity · Ratios</span>
+          <span class="q-chevron" id="chev1">▼</span>
+        </div>
+      </div>
+      <div class="q-body" id="qb1">
+        <div class="q-text">The table below shows financial data for two competing retail companies at the end of their financial year.</div>
+        <table class="data-table">
+          <tr><th>Item</th><th>Company A ($)</th><th>Company B ($)</th></tr>
+          <tr><td>Cash</td><td>40,000</td><td>15,000</td></tr>
+          <tr><td>Trade receivables</td><td>60,000</td><td>35,000</td></tr>
+          <tr><td>Inventory</td><td>80,000</td><td>120,000</td></tr>
+          <tr><td>Trade payables</td><td>70,000</td><td>55,000</td></tr>
+          <tr><td>Bank overdraft</td><td>30,000</td><td>45,000</td></tr>
+        </table>
+        <div class="sub-q"><div class="sub-q-label">(a) — 2 marks</div><p>Calculate the current ratio for both companies.</p></div>
+        <div class="sub-q"><div class="sub-q-label">(b) — 2 marks</div><p>Calculate the acid test ratio for both companies.</p></div>
+        <div class="sub-q"><div class="sub-q-label">(c) — 2 marks</div><p>Company B's current ratio and acid test ratio are very different from each other. What does this suggest about Company B's financial position?</p></div>
+        <div class="sub-q"><div class="sub-q-label">(d) — 2 marks</div><p>A bank is deciding whether to give a short-term loan to one of these companies. Using your calculations, recommend which company the bank should prefer and justify your answer.</p></div>
+        <button class="mark-btn" onclick="toggleMS(1)">Show mark scheme</button>
+        <div class="mark-scheme" id="ms1">
+          <div class="ms-header">Mark Scheme — Q1 (8 marks)</div>
+          <div class="ms-body">
+            <div class="ms-part">
+              <div class="ms-part-label">(a) Current ratio — 2 marks</div>
+              <div class="ms-line">Current assets = Cash + Receivables + Inventory</div>
+              <div class="ms-line calc">A: (40,000+60,000+80,000) ÷ (70,000+30,000) = 180,000 ÷ 100,000 = <span class="ms-ans">1.8 : 1</span></div>
+              <div class="ms-line calc">B: (15,000+35,000+120,000) ÷ (55,000+45,000) = 170,000 ÷ 100,000 = <span class="ms-ans">1.7 : 1</span></div>
+              <div class="ms-line">Award 1 mark per correct ratio.</div>
+            </div>
+            <div class="ms-part">
+              <div class="ms-part-label">(b) Acid test ratio — 2 marks</div>
+              <div class="ms-line calc">A: (180,000 − 80,000) ÷ 100,000 = 100,000 ÷ 100,000 = <span class="ms-ans">1.0 : 1</span></div>
+              <div class="ms-line calc">B: (170,000 − 120,000) ÷ 100,000 = 50,000 ÷ 100,000 = <span class="ms-ans">0.5 : 1</span></div>
+              <div class="ms-line">Award 1 mark per correct ratio.</div>
+            </div>
+            <div class="ms-part">
+              <div class="ms-part-label">(c) Interpretation — 2 marks</div>
+              <div class="ms-line">The large gap between Company B's current ratio (1.7) and acid test (0.5) shows that most of its current assets are tied up in inventory. [1 mark]</div>
+              <div class="ms-line">Since inventory cannot always be quickly converted to cash, Company B may struggle to pay its short-term debts on time — indicating a liquidity risk. [1 mark]</div>
+            </div>
+            <div class="ms-part">
+              <div class="ms-part-label">(d) Recommendation — 2 marks</div>
+              <div class="ms-line">The bank should prefer Company A. [1 mark]</div>
+              <div class="ms-line">Company A's acid test of 1.0:1 shows it can exactly cover short-term liabilities without relying on inventory sales, making repayment less risky than Company B whose acid test of 0.5:1 signals a potential liquidity problem. [1 mark]</div>
+            </div>
+            <div class="tip-box"><strong>Examiner tip:</strong> The benchmark current ratio is 2:1 and acid test is 1:1. Always comment on both ratios together — a big gap signals high inventory dependence, which is worth a mark in analysis questions.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="q-card">
+      <div class="q-header" onclick="toggleQ(2)">
+        <span class="q-title">Q2 — Cash flow forecast</span>
+        <div class="q-meta">
+          <span class="q-marks">10 marks</span>
+          <span class="q-topic">Cash Flow · Forecasting</span>
+          <span class="q-chevron" id="chev2">▼</span>
+        </div>
+      </div>
+      <div class="q-body" id="qb2">
+        <div class="q-text">Sunrise Bakery is preparing a cash flow forecast for the first quarter of the year. The following information is available.</div>
+        <table class="data-table">
+          <tr><th>Item</th><th>January ($)</th><th>February ($)</th><th>March ($)</th></tr>
+          <tr><td>Opening bank balance</td><td>8,000</td><td>?</td><td>?</td></tr>
+          <tr><td>Cash sales</td><td>22,000</td><td>18,000</td><td>26,000</td></tr>
+          <tr><td>Loan received</td><td>15,000</td><td>0</td><td>0</td></tr>
+          <tr><td>Raw materials</td><td>12,000</td><td>14,000</td><td>13,000</td></tr>
+          <tr><td>Wages</td><td>8,000</td><td>8,000</td><td>8,000</td></tr>
+          <tr><td>Rent</td><td>3,000</td><td>3,000</td><td>3,000</td></tr>
+          <tr><td>Loan repayment</td><td>0</td><td>1,500</td><td>1,500</td></tr>
+          <tr><td>Other expenses</td><td>2,000</td><td>2,500</td><td>1,800</td></tr>
+        </table>
+        <div class="sub-q"><div class="sub-q-label">(a) — 4 marks</div><p>Complete the cash flow forecast by calculating: total inflows, total outflows, net cash flow, and closing balance for each month.</p></div>
+        <div class="sub-q"><div class="sub-q-label">(b) — 2 marks</div><p>Identify two problems that the cash flow forecast reveals for Sunrise Bakery.</p></div>
+        <div class="sub-q"><div class="sub-q-label">(c) — 4 marks</div><p>Discuss two ways Sunrise Bakery could improve its cash flow position. For each method, explain one advantage and one disadvantage.</p></div>
+        <button class="mark-btn" onclick="toggleMS(2)">Show mark scheme</button>
+        <div class="mark-scheme" id="ms2">
+          <div class="ms-header">Mark Scheme — Q2 (10 marks)</div>
+          <div class="ms-body">
+            <div class="ms-part">
+              <div class="ms-part-label">(a) Completed forecast — 4 marks (½ mark each, rounded)</div>
+              <table class="data-table">
+                <tr><th>Item</th><th>January</th><th>February</th><th>March</th></tr>
+                <tr><td>Total inflows</td><td>37,000</td><td>18,000</td><td>26,000</td></tr>
+                <tr><td>Total outflows</td><td>25,000</td><td>29,000</td><td>27,300</td></tr>
+                <tr><td>Net cash flow</td><td>+12,000</td><td>−11,000</td><td>−1,300</td></tr>
+                <tr><td>Opening balance</td><td>8,000</td><td>20,000</td><td>9,000</td></tr>
+                <tr><td>Closing balance</td><td>20,000</td><td>9,000</td><td>7,700</td></tr>
+              </table>
+              <div class="ms-line">Award marks for correct totals and carry-forward balances even if earlier error — follow-through applies.</div>
+            </div>
+            <div class="ms-part">
+              <div class="ms-part-label">(b) Two problems — 2 marks (1 each)</div>
+              <div class="ms-line">• Net cash flow is negative in February and March — the business is spending more than it receives in those months. [1 mark]</div>
+              <div class="ms-line">• The closing balance is falling month-on-month (20,000 → 9,000 → 7,700) — if this trend continues the business may run out of cash. [1 mark]</div>
+              <div class="ms-line">Also accept: January's large inflow is partly due to a one-off loan, which won't repeat — underlying trading is loss-making.</div>
+            </div>
+            <div class="ms-part">
+              <div class="ms-part-label">(c) Two improvement methods — 4 marks (1+1 per method)</div>
+              <div class="ms-line"><strong>Method 1 — Reduce expenses / cut overheads</strong></div>
+              <div class="ms-line">Advantage: reduces monthly outflows directly, improving net cash flow without needing more sales. [1 mark]</div>
+              <div class="ms-line">Disadvantage: cutting advertising or raw material quality may reduce product quality or brand awareness, reducing future sales. [1 mark]</div>
+              <div class="ms-line" style="margin-top:6px"><strong>Method 2 — Negotiate delayed payments to suppliers</strong></div>
+              <div class="ms-line">Advantage: reduces cash outflows in the short-term, giving the business breathing room. [1 mark]</div>
+              <div class="ms-line">Disadvantage: suppliers may refuse future credit or charge higher prices, damaging the long-term relationship. [1 mark]</div>
+              <div class="ms-line" style="margin-top:6px">Also accept: bank overdraft, debt factoring, chasing debtors earlier — with valid advantage and disadvantage each.</div>
+            </div>
+            <div class="tip-box"><strong>Examiner tip:</strong> In part (c), always name the method, state the advantage, AND the limitation. Writing only advantages earns half marks at best. The word "discuss" signals both sides are required.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="q-card">
+      <div class="q-header" onclick="toggleQ(3)">
+        <span class="q-title">Q3 — Profitability ratios &amp; income statement</span>
+        <div class="q-meta">
+          <span class="q-marks">10 marks</span>
+          <span class="q-topic">Accounting · Profitability</span>
+          <span class="q-chevron" id="chev3">▼</span>
+        </div>
+      </div>
+      <div class="q-body" id="qb3">
+        <div class="q-text">The following data is available for Falcon Electronics for the year ended 31 December.</div>
+        <table class="data-table">
+          <tr><th>Item</th><th>Year 1 ($000)</th><th>Year 2 ($000)</th></tr>
+          <tr><td>Sales revenue</td><td>500</td><td>620</td></tr>
+          <tr><td>Cost of sales</td><td>200</td><td>280</td></tr>
+          <tr><td>Expenses (overheads)</td><td>150</td><td>210</td></tr>
+        </table>
+        <div class="sub-q"><div class="sub-q-label">(a) — 2 marks</div><p>Calculate the gross profit margin for both years.</p></div>
+        <div class="sub-q"><div class="sub-q-label">(b) — 2 marks</div><p>Calculate the net profit margin for both years.</p></div>
+        <div class="sub-q"><div class="sub-q-label">(c) — 2 marks</div><p>The gross profit has increased from Year 1 to Year 2, yet the net profit margin has fallen. Explain how this is possible.</p></div>
+        <div class="sub-q"><div class="sub-q-label">(d) — 4 marks</div><p>Recommend two ways Falcon Electronics could improve its net profit margin. For each, explain one potential drawback.</p></div>
+        <button class="mark-btn" onclick="toggleMS(3)">Show mark scheme</button>
+        <div class="mark-scheme" id="ms3">
+          <div class="ms-header">Mark Scheme — Q3 (10 marks)</div>
+          <div class="ms-body">
+            <div class="ms-part">
+              <div class="ms-part-label">(a) Gross profit margin — 2 marks</div>
+              <div class="ms-line calc">Year 1 GP = 500−200 = 300. GPM = (300÷500)×100 = <span class="ms-ans">60%</span></div>
+              <div class="ms-line calc">Year 2 GP = 620−280 = 340. GPM = (340÷620)×100 = <span class="ms-ans">54.8% (accept 55%)</span></div>
+            </div>
+            <div class="ms-part">
+              <div class="ms-part-label">(b) Net profit margin — 2 marks</div>
+              <div class="ms-line calc">Year 1 NP = 300−150 = 150. NPM = (150÷500)×100 = <span class="ms-ans">30%</span></div>
+              <div class="ms-line calc">Year 2 NP = 340−210 = 130. NPM = (130÷620)×100 = <span class="ms-ans">21% (accept 20.97%)</span></div>
+            </div>
+            <div class="ms-part">
+              <div class="ms-part-label">(c) Explanation — 2 marks</div>
+              <div class="ms-line">Although gross profit increased in absolute terms ($300k → $340k), the gross profit margin fell because revenue grew faster than gross profit. [1 mark]</div>
+              <div class="ms-line">Expenses (overheads) grew disproportionately faster ($150k → $210k = +40%) than revenue (+24%), squeezing the net profit margin even further. [1 mark]</div>
+            </div>
+            <div class="ms-part">
+              <div class="ms-part-label">(d) Two recommendations — 4 marks</div>
+              <div class="ms-line"><strong>1. Reduce overheads (e.g. relocate to cheaper premises, cut advertising)</strong></div>
+              <div class="ms-line">This directly reduces expenses, increasing the gap between gross profit and net profit. [1 mark]</div>
+              <div class="ms-line">Drawback: cheaper premises may be less accessible to customers or suppliers, and reduced advertising may lower brand awareness and future sales. [1 mark]</div>
+              <div class="ms-line" style="margin-top:6px"><strong>2. Increase selling price</strong></div>
+              <div class="ms-line">Higher prices increase revenue and gross profit without increasing cost of sales, improving both margins. [1 mark]</div>
+              <div class="ms-line">Drawback: if demand is price elastic, higher prices may reduce sales volume, potentially lowering total profit despite the higher margin. [1 mark]</div>
+            </div>
+            <div class="tip-box"><strong>Examiner tip:</strong> Never say "profit went up" — always quote the margin (%). A business can have rising profit but a falling margin — part (c) tests exactly this distinction.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="q-card">
+      <div class="q-header" onclick="toggleQ(4)">
+        <span class="q-title">Q4 — Sources of finance decision</span>
+        <div class="q-meta">
+          <span class="q-marks">8 marks</span>
+          <span class="q-topic">Business Finance · Decision Making</span>
+          <span class="q-chevron" id="chev4">▼</span>
+        </div>
+      </div>
+      <div class="q-body" id="qb4">
+        <div class="q-text">Maya owns a small clothing business that has been trading for three years. She wants to open a second branch in a new city. The cost is estimated at $120,000. Maya currently has $15,000 in retained profits. Her business has a strong credit history but no spare assets to sell. She is considering the following options:</div>
+        <table class="data-table">
+          <tr><th>Option</th><th>Description</th></tr>
+          <tr><td>A — Bank loan</td><td>$120,000 over 5 years at 7% annual interest</td></tr>
+          <tr><td>B — Issue shares</td><td>Sell 30% ownership to a new investor for $120,000</td></tr>
+          <tr><td>C — Combination</td><td>Use retained profits + bank loan for remainder</td></tr>
+        </table>
+        <div class="sub-q"><div class="sub-q-label">(a) — 2 marks</div><p>Identify two factors Maya should consider when choosing between these sources of finance.</p></div>
+        <div class="sub-q"><div class="sub-q-label">(b) — 2 marks</div><p>Explain one advantage and one disadvantage of Option B (issuing shares) for Maya.</p></div>
+        <div class="sub-q"><div class="sub-q-label">(c) — 4 marks</div><p>Recommend which option Maya should choose. Justify your answer using the context of the business.</p></div>
+        <button class="mark-btn" onclick="toggleMS(4)">Show mark scheme</button>
+        <div class="mark-scheme" id="ms4">
+          <div class="ms-header">Mark Scheme — Q4 (8 marks)</div>
+          <div class="ms-body">
+            <div class="ms-part">
+              <div class="ms-part-label">(a) Two factors — 2 marks (1 each)</div>
+              <div class="ms-line">Any two from: cost of finance (interest rate), impact on ownership/control, repayment period, amount required, risk to assets, flexibility of the source. [1 mark each]</div>
+            </div>
+            <div class="ms-part">
+              <div class="ms-part-label">(b) Advantage &amp; disadvantage of shares — 2 marks</div>
+              <div class="ms-line">Advantage: share capital is permanent and does not need to be repaid — no interest charges, reducing pressure on cash flow. [1 mark]</div>
+              <div class="ms-line">Disadvantage: Maya loses 30% ownership and control — the new investor may have voting rights and influence over business decisions. [1 mark]</div>
+            </div>
+            <div class="ms-part">
+              <div class="ms-part-label">(c) Recommendation with justification — 4 marks</div>
+              <div class="ms-line"><strong>Recommended: Option C (Combination)</strong></div>
+              <div class="ms-line">By using $15,000 of her own retained profits, Maya reduces the loan required to $105,000, lowering interest payments and debt burden. [1 mark]</div>
+              <div class="ms-line">A bank loan at 7% over 5 years is manageable for a 3-year business with a strong credit history, and she retains full ownership — important for a growing entrepreneur. [1 mark]</div>
+              <div class="ms-line">Option A alone is risky because $120,000 at 7% means significant interest costs. Option B (issuing shares) would permanently dilute Maya's control at a sensitive growth stage. [1 mark]</div>
+              <div class="ms-line">The combination balances cost, ownership retention, and practicality for Maya's specific situation. [1 mark]</div>
+              <div class="ms-line" style="margin-top:6px">Accept Option A with valid context-specific justification.</div>
+            </div>
+            <div class="tip-box"><strong>Examiner tip:</strong> "Recommend" questions require a clear choice followed by evidence from the case study. Generic answers ("loans are good because they give you money") score 0. Link to Maya's specific situation, size, and goals.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="q-card">
+      <div class="q-header" onclick="toggleQ(5)">
+        <span class="q-title">Q5 — Statement of financial position analysis</span>
+        <div class="q-meta">
+          <span class="q-marks">10 marks</span>
+          <span class="q-topic">Accounting · Balance Sheet</span>
+          <span class="q-chevron" id="chev5">▼</span>
+        </div>
+      </div>
+      <div class="q-body" id="qb5">
+        <div class="q-text">The following is extracted from the Statement of Financial Position of Horizon Manufacturing Ltd.</div>
+        <table class="data-table">
+          <tr><th>Item</th><th>This Year ($000)</th><th>Last Year ($000)</th></tr>
+          <tr><td colspan="3" style="font-weight:500;color:var(--text2);font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:10px 12px 4px">Non-current assets</td></tr>
+          <tr><td>Land &amp; buildings</td><td>400</td><td>400</td></tr>
+          <tr><td>Machinery</td><td>180</td><td>200</td></tr>
+          <tr><td colspan="3" style="font-weight:500;color:var(--text2);font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:10px 12px 4px">Current assets</td></tr>
+          <tr><td>Inventory</td><td>95</td><td>60</td></tr>
+          <tr><td>Trade receivables</td><td>70</td><td>50</td></tr>
+          <tr><td>Cash</td><td>10</td><td>35</td></tr>
+          <tr><td colspan="3" style="font-weight:500;color:var(--text2);font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:10px 12px 4px">Current liabilities</td></tr>
+          <tr><td>Trade payables</td><td>80</td><td>55</td></tr>
+          <tr><td>Bank overdraft</td><td>40</td><td>0</td></tr>
+          <tr><td colspan="3" style="font-weight:500;color:var(--text2);font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:10px 12px 4px">Non-current liabilities</td></tr>
+          <tr><td>Long-term loan</td><td>200</td><td>150</td></tr>
+        </table>
+        <div class="sub-q"><div class="sub-q-label">(a) — 4 marks</div><p>Calculate the current ratio and acid test ratio for both years.</p></div>
+        <div class="sub-q"><div class="sub-q-label">(b) — 2 marks</div><p>Explain what the change in the cash balance and bank overdraft suggests about Horizon's cash management.</p></div>
+        <div class="sub-q"><div class="sub-q-label">(c) — 4 marks</div><p>A creditor is concerned about Horizon's ability to pay its debts. Using your calculations and the data above, assess whether this concern is justified.</p></div>
+        <button class="mark-btn" onclick="toggleMS(5)">Show mark scheme</button>
+        <div class="mark-scheme" id="ms5">
+          <div class="ms-header">Mark Scheme — Q5 (10 marks)</div>
+          <div class="ms-body">
+            <div class="ms-part">
+              <div class="ms-part-label">(a) Ratios for both years — 4 marks</div>
+              <div class="ms-line"><strong>This year:</strong></div>
+              <div class="ms-line calc">Current assets = 95+70+10 = 175. Current liabilities = 80+40 = 120.</div>
+              <div class="ms-line calc">Current ratio = 175÷120 = <span class="ms-ans">1.46 : 1</span></div>
+              <div class="ms-line calc">Acid test = (175−95)÷120 = 80÷120 = <span class="ms-ans">0.67 : 1</span></div>
+              <div class="ms-line" style="margin-top:6px"><strong>Last year:</strong></div>
+              <div class="ms-line calc">Current assets = 60+50+35 = 145. Current liabilities = 55+0 = 55.</div>
+              <div class="ms-line calc">Current ratio = 145÷55 = <span class="ms-ans">2.64 : 1</span></div>
+              <div class="ms-line calc">Acid test = (145−60)÷55 = 85÷55 = <span class="ms-ans">1.55 : 1</span></div>
+              <div class="ms-line">Award 1 mark per correct ratio (4 total). Follow-through marks apply.</div>
+            </div>
+            <div class="ms-part">
+              <div class="ms-part-label">(b) Cash management — 2 marks</div>
+              <div class="ms-line">Cash has fallen sharply from $35k to $10k [1 mark], and a bank overdraft of $40k has appeared where there was none before. Together this suggests Horizon is experiencing a serious cash flow problem — possibly due to overtrading, rising costs, or slow customer payments. [1 mark]</div>
+            </div>
+            <div class="ms-part">
+              <div class="ms-part-label">(c) Assessment — 4 marks (balanced argument)</div>
+              <div class="ms-line"><strong>The creditor's concern is justified because:</strong></div>
+              <div class="ms-line">Both liquidity ratios have fallen dramatically year-on-year — current ratio from 2.64 to 1.46 and acid test from 1.55 to 0.67, both now below the healthy benchmarks of 2:1 and 1:1. [1 mark]</div>
+              <div class="ms-line">An acid test of 0.67 means Horizon cannot cover its short-term liabilities from liquid assets alone — creditors may not get paid on time. [1 mark]</div>
+              <div class="ms-line"><strong>However, the concern may be partially mitigated:</strong></div>
+              <div class="ms-line">Horizon holds $580k in non-current assets (land, machinery) which could be sold or used as collateral — suggesting underlying solvency. [1 mark]</div>
+              <div class="ms-line">The deterioration may be a short-term issue; if the $95k inventory is sold and receivables collected, liquidity could recover quickly. [1 mark]</div>
+              <div class="ms-line" style="margin-top:6px">For full marks, the answer must use both ratio evidence AND balance sheet context, and present both sides.</div>
+            </div>
+            <div class="tip-box"><strong>Examiner tip:</strong> "Assess" questions always require a balanced answer — state the concern is justified with evidence, then challenge it with counter-evidence. End with an overall judgement for maximum marks.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end exam section -->
+</div><!-- end page -->
+
+<script>
+/* ──────────────────────────────────────────────
+   Utility
+────────────────────────────────────────────── */
+function showSection(i,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.ntab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('s'+i).classList.add('active');
+  btn.classList.add('active');
+  if(i<4){setTimeout(()=>{loaders[i]&&loaders[i]()},50);}
+}
+function toggleQ(n){
+  const b=document.getElementById('qb'+n);
+  const ch=document.getElementById('chev'+n);
+  const open=b.classList.toggle('open');
+  b.style.display=open?'block':'none';
+  ch.classList.toggle('open',open);
+}
+function toggleMS(n){
+  const ms=document.getElementById('ms'+n);
+  const open=ms.classList.toggle('open');
+  const btn=ms.previousElementSibling;
+  btn.textContent=open?'Hide mark scheme':'Show mark scheme';
+}
+
+/* ──────────────────────────────────────────────
+   Canvas setup
+────────────────────────────────────────────── */
+const canvases={};
+function getCtx(id){
+  if(!canvases[id]){
+    const c=document.getElementById(id);
+    c.width=c.offsetWidth||700;c.height=c.offsetHeight||230;
+    canvases[id]={c,ctx:c.getContext('2d')};
+    window.addEventListener('resize',()=>{
+      c.width=c.offsetWidth;c.height=c.offsetHeight;
+      if(id==='c0')drawFin();
+      if(id==='c1')drawAcc();
+      if(id==='c3')drawWC();
+    });
+  }
+  return canvases[id];
+}
+const rafs={};
+function stopRaf(id){if(rafs[id]){cancelAnimationFrame(rafs[id]);delete rafs[id];}}
+
+const dark=()=>window.matchMedia('(prefers-color-scheme:dark)').matches;
+const BG=()=>dark()?'#222120':'#efecea';
+const TXT=()=>dark()?'#f0ede8':'#1a1917';
+const TXT2=()=>dark()?'#a8a49f':'#6b6760';
+const C={teal:'#1D9E75',blue:'#378ADD',amber:'#BA7517',red:'#E24B4A',green:'#3B6D11',purple:'#7F77DD'};
+
+/* ──────────────────────────────────────────────
+   TOPIC 0 — Finance: coins into buckets
+────────────────────────────────────────────── */
+let finT=0,finRaf;
+function drawFin(){
+  stopRaf('fin');
+  const{c,ctx}=getCtx('c0');
+  const pct=parseInt(document.getElementById('fin-slider').value)/100;
+  document.getElementById('fin-val').textContent=Math.round(pct*100)+'%';
+
+  let t=0;
+  function frame(){
+    const W=c.width,H=c.height;
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle=BG();ctx.fillRect(0,0,W,H);
+    t+=0.035;
+
+    const bw=Math.min(90,W*0.19),bh=75,by=H-95;
+    const buckets=[
+      {x:W*0.22,label:'Internal',pct:pct,col:C.teal},
+      {x:W*0.78,label:'External',pct:1-pct,col:C.blue}
+    ];
+    buckets.forEach(b=>{
+      const bx=b.x-bw/2;
+      const fill=bh*Math.min(1,b.pct*0.85+0.08);
+      ctx.fillStyle=b.col+'28';ctx.beginPath();ctx.roundRect(bx,by,bw,bh,4);ctx.fill();
+      ctx.strokeStyle=b.col;ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(bx,by,bw,bh,4);ctx.stroke();
+      ctx.fillStyle=b.col+'40';ctx.fillRect(bx+2,by+bh-fill,bw-4,fill-2);
+      ctx.fillStyle=TXT();ctx.font='500 13px "DM Sans",sans-serif';ctx.textAlign='center';
+      ctx.fillText(b.label,b.x,by+bh+18);
+      ctx.fillStyle=TXT2();ctx.font='11px "DM Mono",monospace';
+      ctx.fillText(Math.round(b.pct*100)+'%',b.x,by+bh+32);
+    });
+
+    const num=7;
+    for(let i=0;i<num;i++){
+      const phase=(t+i*(Math.PI*2/num))%(Math.PI*2);
+      const goLeft=i<Math.round(num*pct);
+      const tx=goLeft?buckets[0].x:buckets[1].x;
+      const prog=phase/(Math.PI*2);
+      const cx2=W/2+(tx-W/2)*prog;
+      const cy=H*0.18+Math.sin(prog*Math.PI)*(H*0.32)*(1-prog*0.4);
+      if(cy<by-4){
+        ctx.beginPath();ctx.arc(cx2,cy,7,0,Math.PI*2);
+        ctx.fillStyle=goLeft?C.teal:C.blue;ctx.fill();
+        ctx.fillStyle='#fff';ctx.font='bold 9px sans-serif';ctx.textAlign='center';
+        ctx.fillText('$',cx2,cy+3);
+      }
+    }
+    ctx.fillStyle=TXT2();ctx.font='11px "DM Sans",sans-serif';ctx.textAlign='center';
+    ctx.fillText('Adjust slider to change the internal vs external finance split',W/2,H-18);
+    rafs['fin']=requestAnimationFrame(frame);
+  }
+  frame();
+}
+
+/* ──────────────────────────────────────────────
+   TOPIC 1 — Accounting: income statement bars
+────────────────────────────────────────────── */
+function drawAcc(){
+  stopRaf('acc');
+  const{c,ctx}=getCtx('c1');
+  const rev=parseInt(document.getElementById('rev-slider').value)||100;
+  const cos=parseInt(document.getElementById('cos-slider').value)||40;
+  const exp=parseInt(document.getElementById('exp-slider').value)||25;
+  document.getElementById('rev-val').textContent='$'+rev+'k';
+  document.getElementById('cos-val').textContent='$'+cos+'k';
+  document.getElementById('exp-val').textContent='$'+exp+'k';
+
+  const W=c.width,H=c.height;
+  ctx.clearRect(0,0,W,H);ctx.fillStyle=BG();ctx.fillRect(0,0,W,H);
+
+  const gross=rev-cos;const net=gross-exp;
+  const maxV=Math.max(rev,1);
+  const bw=Math.min(52,W*0.1);const gap=Math.min(52,W*0.11);
+  const baseY=H-42;const scaleH=H-86;
+  const data=[
+    {label:'Revenue',val:rev,col:C.teal},
+    {label:'Cost of sales',val:cos,col:C.red,sub:true},
+    {label:'Gross profit',val:Math.max(0,gross),col:C.blue},
+    {label:'Expenses',val:exp,col:C.red,sub:true},
+    {label:'Net profit',val:Math.max(0,net),col:net>=0?C.green:C.red}
+  ];
+  const totalW=data.length*(bw+gap)-gap;
+  const sx=(W-totalW)/2;
+
+  data.forEach((d,i)=>{
+    const x=sx+i*(bw+gap);
+    const bh=Math.max(3,(d.val/maxV)*scaleH);
+    const y=baseY-bh;
+    ctx.fillStyle=d.col+(d.sub?'40':'bb');
+    ctx.beginPath();ctx.roundRect(x,y,bw,bh,4);ctx.fill();
+    ctx.fillStyle=d.col;ctx.font='500 12px "DM Mono",monospace';ctx.textAlign='center';
+    ctx.fillText('$'+d.val+'k',x+bw/2,y-7);
+    ctx.fillStyle=TXT2();ctx.font='10px "DM Sans",sans-serif';
+    const words=d.label.split(' ');
+    words.forEach((w,wi)=>ctx.fillText(w,x+bw/2,baseY+15+wi*13));
+  });
+
+  if(net!==0){
+    const ny=baseY-(Math.abs(net)/maxV)*scaleH;
+    ctx.strokeStyle=net>=0?C.green:C.red;ctx.lineWidth=1.5;ctx.setLineDash([4,3]);
+    ctx.beginPath();ctx.moveTo(0,ny);ctx.lineTo(W,ny);ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle=net>=0?'#3B6D11':'#791F1F';ctx.font='500 11px "DM Mono",monospace';ctx.textAlign='right';
+    ctx.fillText('Net: $'+net+'k',W-10,ny-6);
+  }
+
+  const gpm=rev>0?Math.round((gross/rev)*1000)/10:0;
+  const npm=rev>0?Math.round((Math.max(0,net)/rev)*1000)/10:0;
+  ctx.fillStyle=TXT2();ctx.font='11px "DM Sans",sans-serif';ctx.textAlign='left';
+  ctx.fillText('GPM: '+gpm+'%',10,20);
+  ctx.fillText('NPM: '+npm+'%',10,36);
+}
+
+/* ──────────────────────────────────────────────
+   TOPIC 2 — Cash Flow: animated line chart
+────────────────────────────────────────────── */
+function drawCF(){
+  stopRaf('cf');
+  const{c,ctx}=getCtx('c2');
+
+  function frame(){
+    const W=c.width,H=c.height;
+    ctx.clearRect(0,0,W,H);ctx.fillStyle=BG();ctx.fillRect(0,0,W,H);
+
+    const inc=parseInt(document.getElementById('inc-slider').value)||50;
+    const out=parseInt(document.getElementById('out-slider').value)||45;
+    document.getElementById('inc-val').textContent='$'+inc+'k';
+    document.getElementById('out-val').textContent='$'+out+'k';
+
+    const labels=['Jan','Feb','Mar','Apr','May','Jun'];
+    const ox=42,oy=H-38,aw=W-ox-16,ah=H-66;
+    const maxV=Math.max(inc,out)*1.35;
+    const scaleY=ah/maxV;
+
+    ctx.strokeStyle=TXT2()+'44';ctx.lineWidth=0.5;ctx.setLineDash([3,3]);
+    [0,0.25,0.5,0.75,1].forEach(v=>{
+      const y=oy-v*maxV*scaleY;
+      ctx.beginPath();ctx.moveTo(ox,y);ctx.lineTo(ox+aw,y);ctx.stroke();
+      ctx.fillStyle=TXT2();ctx.font='10px "DM Mono",monospace';ctx.textAlign='right';
+      ctx.fillText('$'+Math.round(v*maxV)+'k',ox-4,y+3);
+    });
+    ctx.setLineDash([]);
+
+    const mw=aw/labels.length;
+    let bal=10;
+    const ipts=[],opts=[],bpts=[];
+    labels.forEach((l,i)=>{
+      const v=1+Math.sin(i*1.3)*0.12;
+      const iv=inc*v;const ov=out*(1+Math.sin(i*0.9+1)*0.09);
+      bal+=iv-ov;
+      const x=ox+i*mw+mw/2;
+      ipts.push({x,y:oy-iv*scaleY});
+      opts.push({x,y:oy-ov*scaleY});
+      bpts.push({x,y:Math.max(16,oy-bal*scaleY),v:Math.round(bal)});
+      ctx.fillStyle=TXT2();ctx.font='10px "DM Sans",sans-serif';ctx.textAlign='center';
+      ctx.fillText(l,x,oy+14);
+    });
+
+    [[ipts,C.teal,false],[opts,C.red,true]].forEach(([pts,col,dash])=>{
+      ctx.beginPath();ctx.moveTo(pts[0].x,pts[0].y);pts.forEach(p=>ctx.lineTo(p.x,p.y));
+      ctx.strokeStyle=col;ctx.lineWidth=2;if(dash)ctx.setLineDash([5,3]);ctx.stroke();ctx.setLineDash([]);
+      pts.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,4,0,Math.PI*2);ctx.fillStyle=col;ctx.fill();});
+    });
+
+    ctx.beginPath();bpts.forEach((p,i)=>i===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y));
+    ctx.strokeStyle=C.amber;ctx.lineWidth=1.5;ctx.setLineDash([3,3]);ctx.stroke();ctx.setLineDash([]);
+
+    ctx.fillStyle=C.teal;ctx.font='11px "DM Sans",sans-serif';ctx.textAlign='left';ctx.fillText('Inflows',ox+4,18);
+    ctx.fillStyle=C.red;ctx.fillText('Outflows',ox+60,18);
+    ctx.fillStyle=C.amber;ctx.fillText('Balance',ox+130,18);
+
+    rafs['cf']=requestAnimationFrame(frame);
+  }
+  frame();
+}
+
+/* ──────────────────────────────────────────────
+   TOPIC 3 — Working Capital: bar + ratio display
+────────────────────────────────────────────── */
+function drawWC(){
+  stopRaf('wc');
+  const{c,ctx}=getCtx('c3');
+  const assets=parseInt(document.getElementById('ass-slider').value)||175;
+  const inv=parseInt(document.getElementById('inv-slider').value)||60;
+  const liab=parseInt(document.getElementById('liab-slider').value)||80;
+  document.getElementById('ass-val').textContent='$'+assets+'k';
+  document.getElementById('inv-val').textContent='$'+inv+'k';
+  document.getElementById('liab-val').textContent='$'+liab+'k';
+
+  const safeInv=Math.min(inv,assets);
+  const wc=assets-liab;
+  const cr=liab>0?(assets/liab).toFixed(2):'-';
+  const at=liab>0?((assets-safeInv)/liab).toFixed(2):'-';
+  const healthy=wc>0;
+
+  const W=c.width,H=c.height;
+  ctx.clearRect(0,0,W,H);ctx.fillStyle=BG();ctx.fillRect(0,0,W,H);
+  const maxV=Math.max(assets,liab)*1.25;
+  const bw=Math.min(80,W*0.18);
+  const baseY=H-46;const maxH=H-90;
+
+  [['Current assets',assets,C.teal,W/2-bw-24],['Current liabilities',liab,C.red,W/2+24]].forEach(([lbl,val,col,x])=>{
+    const bh=Math.max(4,(val/maxV)*maxH);
+    ctx.fillStyle=col+'28';ctx.beginPath();ctx.roundRect(x,baseY-bh,bw,bh,4);ctx.fill();
+    ctx.strokeStyle=col;ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(x,baseY-bh,bw,bh,4);ctx.stroke();
+    ctx.fillStyle=col;ctx.font='500 13px "DM Mono",monospace';ctx.textAlign='center';
+    ctx.fillText('$'+val+'k',x+bw/2,baseY-bh-9);
+    ctx.fillStyle=TXT2();ctx.font='10px "DM Sans",sans-serif';
+    const words=lbl.split(' ');
+    words.forEach((w,i)=>ctx.fillText(w,x+bw/2,baseY+16+i*13));
+  });
+
+  const midX=W/2,midY=baseY-Math.max((assets/maxV)*maxH,(liab/maxV)*maxH)/2-20;
+  const boxW=130,boxH=56;
+  ctx.fillStyle=healthy?'#EAF3DE':'#FCEBEB';
+  ctx.strokeStyle=healthy?C.teal:C.red;
+  ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(midX-boxW/2,midY-boxH/2,boxW,boxH,8);ctx.fill();ctx.stroke();
+  ctx.fillStyle=healthy?'#3B6D11':'#791F1F';ctx.font='500 12px "DM Sans",sans-serif';ctx.textAlign='center';
+  ctx.fillText((healthy?'+':'')+'$'+wc+'k WC',midX,midY-6);
+  ctx.font='11px "DM Mono",monospace';
+  ctx.fillText('CR: '+cr+'   AT: '+at,midX,midY+12);
+
+  ctx.fillStyle=TXT();ctx.font='500 13px "DM Sans",sans-serif';ctx.textAlign='center';
+  ctx.fillText(healthy?'Positive working capital — healthy':'Negative working capital — warning',W/2,22);
+}
+
+/* ──────────────────────────────────────────────
+   Wire up sliders
+────────────────────────────────────────────── */
+document.getElementById('fin-slider').addEventListener('input',drawFin);
+['rev-slider','cos-slider','exp-slider'].forEach(id=>document.getElementById(id).addEventListener('input',drawAcc));
+['inc-slider','out-slider'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{}));
+['ass-slider','inv-slider','liab-slider'].forEach(id=>document.getElementById(id).addEventListener('input',drawWC));
+
+const loaders=[drawFin,drawAcc,drawCF,drawWC,null];
+
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    getCtx('c0');getCtx('c1');getCtx('c2');getCtx('c3');
+    drawFin();
+  },100);
+});
+</script>
+</body>
+</html>
